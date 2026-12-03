@@ -53,7 +53,7 @@ header.open .burger span:first-child{top:20.5px;transform:rotate(45deg)}header.o
 .btn:active{transform:translateY(0) scale(.98);box-shadow:none;transition-duration:.08s}
 .btn svg{transition:transform .3s var(--ease)}.btn:hover svg{transform:translateX(3px)}
 .btn.dark{background:var(--ink);color:#fff}.btn.dark:hover{color:#fff;box-shadow:0 4px 0 var(--berry)}
-.btn.pink{background:var(--plate);color:var(--ink);border-color:var(--ink)}.btn.pink:hover{color:var(--ink);box-shadow:0 4px 0 #fff}
+.btn.pink{background:var(--plate);color:var(--ink);border-color:var(--ink)}.btn.pink:hover{color:var(--ink);box-shadow:0 4px 0 var(--ink)}.cta .btn.pink:hover{box-shadow:0 4px 0 #fff}
 .btn.wide{width:100%}
 .btn.big{font-size:17px;padding:16px}
 
@@ -558,3 +558,4 @@ h1,h2,h3,p,li,summary{overflow-wrap:anywhere}
 .simu-warn{margin:10px 0 0;font-size:14px;font-weight:600;color:var(--berry)}
 .simu-notes{margin:10px 0 0;padding-left:18px;font-size:13.5px;color:var(--grey)}
 .simu-src{margin:10px 0 0;font-size:12.5px;color:var(--muted)}
+.head-cta,.nav-cta{white-space:nowrap}
