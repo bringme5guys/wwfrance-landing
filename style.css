@@ -280,7 +280,7 @@ details p{margin:0;padding:0 0 16px;color:var(--grey);overflow:hidden}
 
 /* ---------- pied de page ---------- */
 footer.site{background:var(--ink);color:#C9C5CC;font-size:14px;margin-top:56px}
-footer.site .grid{padding:48px 0}
+footer.site .grid{padding-top:48px;padding-bottom:48px}
 footer.site a{color:#E9E6EA;text-decoration:none}footer.site a:hover{color:var(--plate)}
 footer.site b{color:#fff;display:block;margin-bottom:6px}
 footer.site .col{display:flex;flex-direction:column;gap:6px}
