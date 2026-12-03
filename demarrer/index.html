@@ -38,15 +38,15 @@
 <div class="f-head">
 <span class="kick">Votre demande</span>
 <h1>Demander votre WW en ligne</h1>
-<p class="lead">5 étapes, une dizaine de minutes. Votre brouillon est gardé sur cet appareil : vous pouvez vous arrêter et reprendre plus tard.</p>
+<p class="lead">5 étapes, une dizaine de minutes : vous payez, puis vous déposez vos pièces. Votre brouillon est gardé sur cet appareil : vous pouvez vous arrêter et reprendre plus tard.</p>
 </div>
 
 <ol class="stepper" aria-label="Étapes de la demande">
 <li data-s="1"><b>1</b><span>Véhicule</span></li>
 <li data-s="2"><b>2</b><span>Titulaire</span></li>
-<li data-s="3"><b>3</b><span>Pièces</span></li>
-<li data-s="4"><b>4</b><span>Mandat</span></li>
-<li data-s="5"><b>5</b><span>Paiement</span></li>
+<li data-s="3"><b>3</b><span>Mandat</span></li>
+<li data-s="4"><b>4</b><span>Paiement</span></li>
+<li data-s="5"><b>5</b><span>Pièces</span></li>
 </ol>
 
 <div class="f-grid">
@@ -127,15 +127,16 @@
 </div>
 </section>
 
-<section class="f-step" data-step="3" aria-labelledby="t3" hidden>
-<h2 id="t3">Vos pièces justificatives</h2>
+<section class="f-step" data-step="5" aria-labelledby="t5" hidden>
+<div class="info ok-pay" data-paye-ok hidden><b>Paiement reçu, merci.</b> Dernière étape : déposez vos pièces pour que nous lancions votre demande.</div>
+<h2 id="t5">Vos pièces justificatives</h2>
 <p class="muted">PDF, JPG ou PNG, 10 Mo maximum par fichier. Sur téléphone, vous pouvez photographier directement le document : posez-le à plat, bien éclairé, les 4 coins visibles.</p>
 <div class="docs-progress"><div><b data-docs-count>0</b> pièce(s) prête(s) sur <span data-docs-total>0</span></div><div class="bar"><i data-docs-bar></i></div></div>
 <div class="doc-list" data-docs></div>
 </section>
 
-<section class="f-step" data-step="4" aria-labelledby="t4" hidden>
-<h2 id="t4">Mandat et signature</h2>
+<section class="f-step" data-step="3" aria-labelledby="t3" hidden>
+<h2 id="t3">Mandat et signature</h2>
 <div class="mandat">
 <p>Je soussigné(e) <b data-m-nom>…</b>, donne mandat à WWFRANCE, professionnel habilité par la préfecture et agréé par la DGFiP, pour effectuer en mon nom la demande de certificat provisoire d'immatriculation WW<span data-m-import hidden>, puis la demande de certificat d'immatriculation définitif</span> du véhicule <b data-m-veh>…</b>, numéro de série <b data-m-vin>…</b>, auprès du système d'immatriculation des véhicules.</p>
 <p>Je certifie l'exactitude des informations fournies et l'authenticité des pièces transmises.</p>
@@ -150,8 +151,9 @@
 <label class="check"><input type="checkbox" name="ok_exec" required><span>Je demande que le service commence avant la fin du délai de rétractation de 14 jours, et je reconnais perdre ce droit une fois le WW obtenu.</span></label>
 </section>
 
-<section class="f-step" data-step="5" aria-labelledby="t5" hidden>
-<h2 id="t5">Récapitulatif et paiement</h2>
+<section class="f-step" data-step="4" aria-labelledby="t4" hidden>
+<h2 id="t4">Récapitulatif et paiement</h2>
+<p class="muted">Après le paiement, vous déposez vos pièces justificatives : c'est la dernière étape.</p>
 <div class="recap" data-recap></div>
 <div class="pay-box">
 <div class="pay-tot"><span>Total à payer</span><b data-pay-total>…</b></div>
@@ -165,7 +167,7 @@
 <div class="f-nav">
 <button type="button" class="btn" data-prev hidden>Retour</button>
 <span class="f-saved" data-saved>Brouillon enregistré</span>
-<button type="button" class="btn dark" data-next>Continuer <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+<button type="button" class="btn dark" data-next><span data-next-label>Continuer</span> <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
 </div>
 </form>
 

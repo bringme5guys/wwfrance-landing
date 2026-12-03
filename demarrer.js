@@ -1,4 +1,4 @@
-/* WWFRANCE : parcours de demande (véhicule, titulaire, pièces, mandat, paiement). */
+/* WWFRANCE : parcours de demande (véhicule, titulaire, mandat, paiement, puis pièces). */
 (function () {
   var d = document, form = d.getElementById('funnel');
   if (!form) return;
@@ -8,7 +8,8 @@
   var NOMS = { ww: 'Certificat WW seul', plaques: 'WW + plaques roses', import: 'Import complet' };
   var KEY = 'wwf-demande-v1', MAXO = 10 * 1024 * 1024;
   var calme = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var etape = 1, fichiers = {}, signe = false;
+  var etape = 1, fichiers = {}, signe = false, paye = false;
+  var P_MANDAT = 3, P_PAIEMENT = 4, P_PIECES = 5;
   var $ = function (s, r) { return (r || d).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || d).querySelectorAll(s)); };
   var eur = function (v) { return v.toFixed(2).replace('.', ',').replace(',00', '') + ' €'; };
@@ -27,6 +28,8 @@
       else o[el.name] = el.value;
     });
     o._etape = etape;
+    o._paye = paye;
+    try { o._num = sessionStorage.getItem('wwf-num') || ''; } catch (e) {}
     o._plus_tard = Object.keys(plusTard);
     try { localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) {}
     var s = $('[data-saved]'); s.classList.remove('flash'); void s.offsetWidth; s.classList.add('flash');
@@ -48,7 +51,10 @@
       });
     });
     (o._plus_tard || []).forEach(function (k) { plusTard[k] = true; });
-    return o._etape && o._etape <= 3 ? o._etape : 1;
+    if (o._num) { try { if (!sessionStorage.getItem('wwf-num')) sessionStorage.setItem('wwf-num', o._num); } catch (e) {} }
+    if (o._paye) { paye = true; return P_PIECES; }
+    /* la signature n'est pas gardée : on reprend au plus tard au mandat */
+    return o._etape && o._etape <= P_MANDAT ? o._etape : 1;
   }
 
   /* ---------- pièces demandées ---------- */
@@ -263,7 +269,7 @@
     var sec = $('[data-step="' + n + '"]'), ok = true, premier = null;
     $$('input:not([type=file]):not([data-later]),select', sec).forEach(function (el) { if (!verifierChamp(el)) { ok = false; premier = premier || el; } });
     var msg = '';
-    if (n === 3) {
+    if (n === P_PIECES) {
       var manque = pieces().filter(function (p) { return p.req && !pret(p) && !(p.later && plusTard[p.id]); });
       if (manque.length) { ok = false; msg = 'Il manque : ' + manque.map(function (p) { return p.t.charAt(0).toLowerCase() + p.t.slice(1); }).join(', ') + '.'; premier = $('[data-doc="' + manque[0].id + '"]'); manque.forEach(function (p) { var el = $('[data-doc="' + p.id + '"]'); el.classList.remove('shake'); void el.offsetWidth; el.classList.add('shake'); }); }
       var douteux = Object.keys(fichiers).some(function (k) { return fichiers[k].some(function (o) { return !o.err && o.q && o.q.etat === 'warn'; }); });
@@ -271,7 +277,7 @@
       var enCours = Object.keys(fichiers).some(function (k) { return fichiers[k].some(function (o) { return !o.err && (o.p < 1 || (o.q && o.q.etat === 'encours')); }); });
       if (ok && enCours) { ok = false; msg = 'Patientez, un envoi est en cours.'; }
     }
-    if (n === 4 && !signe) { ok = false; msg = msg || 'Signez le mandat dans le cadre prévu.'; $('.sign').classList.add('invalid'); premier = premier || $('[data-sign]'); }
+    if (n === P_MANDAT && !signe) { ok = false; msg = msg || 'Signez le mandat dans le cadre prévu.'; $('.sign').classList.add('invalid'); premier = premier || $('[data-sign]'); }
     var box = $('.f-err');
     if (!ok) { box.textContent = msg || 'Vérifiez les champs signalés en rouge.'; box.hidden = false; if (premier) { premier.scrollIntoView({ behavior: calme ? 'auto' : 'smooth', block: 'center' }); if (premier.focus) premier.focus({ preventScroll: true }); } }
     else box.hidden = true;
@@ -299,19 +305,24 @@
       if (on && !calme) { s.classList.remove('enter', 'back'); void s.offsetWidth; s.classList.add(n >= avant ? 'enter' : 'back'); }
     });
     $$('.stepper li').forEach(function (li) { var s = +li.getAttribute('data-s'); li.classList.toggle('done', s < n); li.classList.toggle('on', s === n); if (s === n) li.setAttribute('aria-current', 'step'); else li.removeAttribute('aria-current'); });
-    $('[data-prev]').hidden = n === 1;
-    $('[data-next]').hidden = n === 5;
+    $('[data-prev]').hidden = n === 1 || n === P_PIECES;
+    $('[data-next]').hidden = n === P_PAIEMENT;
+    $('[data-next-label]').textContent = n === P_PIECES ? 'Envoyer mon dossier' : 'Continuer';
+    $('[data-paye-ok]').hidden = !(n === P_PIECES && paye);
     $('.f-err').hidden = true;
-    if (n === 3) rendrePieces();
-    if (n === 4) { majMandat(); setTimeout(tailleCanvas, 30); }
-    if (n === 5) majRecap();
+    if (n === P_PIECES) rendrePieces();
+    if (n === P_MANDAT) { majMandat(); setTimeout(tailleCanvas, 30); }
+    if (n === P_PAIEMENT) majRecap();
     if (!sansDefil) $('.stepper').scrollIntoView({ behavior: calme ? 'auto' : 'smooth', block: 'start' });
     sauver();
   }
-  $('[data-next]').addEventListener('click', function () { if (verifierEtape(etape)) aller(etape + 1); });
+  $('[data-next]').addEventListener('click', function () {
+    if (!verifierEtape(etape)) return;
+    if (etape === P_PIECES) finaliser(); else aller(etape + 1);
+  });
   $('[data-prev]').addEventListener('click', function () { aller(etape - 1); });
   $$('.stepper li').forEach(function (li) {
-    li.addEventListener('click', function () { var s = +li.getAttribute('data-s'); if (s < etape) aller(s); });
+    li.addEventListener('click', function () { var s = +li.getAttribute('data-s'); if (s < etape && !paye) aller(s); });
   });
 
   /* ---------- mandat et signature ---------- */
@@ -330,7 +341,7 @@
     cx.lineWidth = 2.4; cx.lineCap = 'round'; cx.lineJoin = 'round'; cx.strokeStyle = '#14171F';
     if (img) { var i = new Image(); i.onload = function () { cx.drawImage(i, 0, 0, r.width, r.height); }; i.src = img; }
   }
-  window.addEventListener('resize', function () { if (etape === 4) tailleCanvas(); });
+  window.addEventListener('resize', function () { if (etape === P_MANDAT) tailleCanvas(); });
   function pt(e) { var r = cv.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; }
   cv.addEventListener('pointerdown', function (e) { trace = true; last = pt(e); cv.setPointerCapture(e.pointerId); e.preventDefault(); });
   cv.addEventListener('pointermove', function (e) {
@@ -349,14 +360,11 @@
     return n;
   }
   function majRecap() {
-    var tot = majResume(), f = val('formule'), nbp = 0;
-    Object.keys(fichiers).forEach(function (k) { nbp += fichiers[k].filter(function (o) { return !o.err; }).length; });
-    var plus = pieces().filter(function (p) { return !pret(p) && plusTard[p.id]; }).map(function (p) { return p.t; });
+    var tot = majResume(), f = val('formule');
     var bloc = function (t, n, lignes) { return '<div class="rc"><div class="rc-h"><b>' + t + '</b><button type="button" class="link" data-goto="' + n + '">Modifier</button></div><dl>' + lignes.map(function (l) { return '<dt>' + l[0] + '</dt><dd>' + esc(l[1] || '-') + '</dd>'; }).join('') + '</dl></div>'; };
     $('[data-recap]').innerHTML =
       bloc('Véhicule', 1, [['Formule', NOMS[f]], ['Véhicule', val('marque') + ' ' + val('modele')], ['Pays d\'achat', val('pays')], ['VIN', val('vin')], ['Immatriculation actuelle', val('immat_etr')]]) +
-      bloc('Titulaire', 2, [['Nom', (val('civilite') + ' ' + val('prenom') + ' ' + val('nom')).trim()], val('type') === 'societe' ? ['Société', val('raison') + ' (' + val('siret') + ')'] : ['Statut', 'Particulier'], ['E-mail', val('email')], ['Téléphone', val('tel')], ['Adresse', val('adresse') + ', ' + val('cp') + ' ' + val('ville')]].concat(f !== 'ww' ? [['Livraison des plaques', val('meme_adresse') ? 'À l\'adresse du titulaire' : val('liv_adresse') + ', ' + val('liv_cp') + ' ' + val('liv_ville')]] : [])) +
-      bloc('Pièces', 3, [['Fichiers déposés', nbp + ' fichier(s)'], ['À envoyer plus tard', plus.length ? plus.join(', ') : 'Aucune']]);
+      bloc('Titulaire', 2, [['Nom', (val('civilite') + ' ' + val('prenom') + ' ' + val('nom')).trim()], val('type') === 'societe' ? ['Société', val('raison') + ' (' + val('siret') + ')'] : ['Statut', 'Particulier'], ['E-mail', val('email')], ['Téléphone', val('tel')], ['Adresse', val('adresse') + ', ' + val('cp') + ' ' + val('ville')]].concat(f !== 'ww' ? [['Livraison des plaques', val('meme_adresse') ? 'À l\'adresse du titulaire' : val('liv_adresse') + ', ' + val('liv_cp') + ' ' + val('liv_ville')]] : [])) ;
     $$('[data-goto]').forEach(function (b) { b.addEventListener('click', function () { aller(+b.getAttribute('data-goto')); }); });
     $('[data-pay-total]').textContent = eur(tot);
     $('[data-pay-label]').textContent = 'Payer ' + eur(tot) + ' par carte';
@@ -378,16 +386,24 @@
         else if (el.type === 'checkbox') donnees[el.name] = el.checked;
         else donnees[el.name] = el.value;
       });
-      donnees.a_envoyer_plus_tard = pieces().filter(function (p) { return !pret(p) && plusTard[p.id]; }).map(function (p) { return p.t; });
       donnees.total = tot;
       appel({ action: 'dossier', dossier: num, donnees: donnees, signature: signe ? cv.toDataURL('image/png') : '' })
-        .then(function () { if (DEMO || !partir()) setTimeout(function () { b.disabled = false; b.classList.remove('loading'); termine(num); }, 300); })
+        .then(function () { if (DEMO || !partir()) setTimeout(function () { b.disabled = false; b.classList.remove('loading'); paye = true; aller(P_PIECES); }, 300); })
         .catch(function () { echec('Votre dossier n\'a pas pu être enregistré. Vérifiez votre connexion et réessayez, ou écrivez-nous sur WhatsApp.'); });
       return;
     }
     if (!DEMO && partir()) return;
-    setTimeout(function () { b.disabled = false; b.classList.remove('loading'); termine(num); }, calme ? 0 : 1100);
+    setTimeout(function () { b.disabled = false; b.classList.remove('loading'); paye = true; aller(P_PIECES); }, calme ? 0 : 1100);
   });
+  function finaliser() {
+    var b = $('[data-next]'), num = numero();
+    var plus = pieces().filter(function (p) { return !pret(p) && plusTard[p.id]; }).map(function (p) { return p.t; });
+    if (!CFG.depot_url) { termine(num); return; }
+    b.disabled = true; b.classList.add('loading');
+    appel({ action: 'pieces', dossier: num, plus_tard: plus })
+      .then(function () { b.disabled = false; b.classList.remove('loading'); termine(num); })
+      .catch(function () { b.disabled = false; b.classList.remove('loading'); var e = $('.f-err'); e.textContent = 'L\'envoi n\'a pas abouti. Vos fichiers sont bien déposés : réessayez, ou écrivez-nous sur WhatsApp.'; e.hidden = false; });
+  }
   function termine(num) {
     $('[data-done-num]').textContent = num;
     $('[data-done-email]').textContent = val('email');
@@ -404,6 +420,11 @@
   majResume();
   /* retour de la page de paiement Stripe : ?paye=<identifiant de session> */
   var retour = new URLSearchParams(location.search).get('paye');
-  if (retour && val('email')) { if (CFG.depot_url) appel({ action: 'paye', dossier: numero(), session: retour }).catch(function () {}); termine(numero()); try { history.replaceState(null, '', location.pathname); } catch (e) {} }
+  if (retour && val('email')) {
+    if (CFG.depot_url) appel({ action: 'paye', dossier: numero(), session: retour }).catch(function () {});
+    paye = true;
+    try { history.replaceState(null, '', location.pathname); } catch (e) {}
+    aller(P_PIECES, true);
+  }
   else aller(depart, true);
 })();
