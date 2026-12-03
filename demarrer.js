@@ -255,6 +255,8 @@
     else if (v && el.getAttribute('data-check')) { var r = REGLES[el.getAttribute('data-check')](v); if (r !== true) msg = r; }
     else if (el.name === 'date_1ere' && v && new Date(v) > new Date()) msg = 'La date ne peut pas être dans le futur.';
     erreur(el, msg);
+    var lab = el.closest('.fld');
+    if (lab) lab.classList.toggle('ok', !msg && !!v && el.tagName !== 'SELECT');
     return !msg;
   }
   function verifierEtape(n) {

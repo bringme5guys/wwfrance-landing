@@ -84,7 +84,7 @@
   if (form) {
     var FRAIS = { ww: 69, plaques: 99, import: 189 }, TAXES = 13.76;
     var NOMS = { ww: 'Certificat WW seul', plaques: 'WW + plaques roses', import: 'Import complet' };
-    var pays = form.querySelector('[name=pays]'), formule = form.querySelector('[name=formule]');
+    var pays = form.querySelector('[name=pays]'), formule = form.elements.formule;
     var out = form.querySelector('.estimate'), total = form.querySelector('[data-total]');
     var lignes = form.querySelector('[data-lignes]'), pieces = form.querySelector('[data-pieces]');
     var eur = function (v) { return v.toFixed(2).replace('.', ',').replace(',00', '') + ' €'; };
@@ -114,7 +114,7 @@
       pieces.innerHTML = l.map(function (x) { return '<li>' + x + '</li>'; }).join('');
       out.classList.remove('pulse'); void out.offsetWidth; out.classList.add('pulse');
     }
-    pays.addEventListener('change', maj); formule.addEventListener('change', maj); maj();
+    pays.addEventListener('change', maj); Array.prototype.forEach.call(formule, function (r) { r.addEventListener('change', maj); }); maj();
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       location.href = '/demarrer/?pays=' + encodeURIComponent(pays.value) + '&formule=' + encodeURIComponent(formule.value);
