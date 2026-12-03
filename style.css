@@ -581,3 +581,4 @@ dialog.promo .promo-note{font-size:12.5px;margin:8px 0 0}
 footer.site .legal-row{display:flex;flex-wrap:wrap;gap:8px 20px;padding-top:18px;padding-bottom:22px;border-top:1px solid rgba(255,255,255,.12);font-size:13px;color:#9C98A0}
 footer.site .legal-row a{color:#C9C5CC}
 .prose.legal h2{font-size:22px}
+.faq-all details{margin-bottom:10px}.faq-src{font-size:13px;margin-top:-4px}

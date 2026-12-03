@@ -77,3 +77,5 @@ Tarifs : certificat WW seul 69 €, WW + plaques roses livrées 99 €, import c
 - [Quitus fiscal](https://wwfrance.fr/quitus-fiscal/)
 - [Carte grise d'un véhicule importé](https://wwfrance.fr/carte-grise-vehicule-importe/)
 - [Durée du WW](https://wwfrance.fr/guide/duree-validite-ww/)
+- [Questions fréquentes](https://wwfrance.fr/faq/)
+- [Qui sommes-nous](https://wwfrance.fr/a-propos/)
