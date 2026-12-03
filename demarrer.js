@@ -223,7 +223,7 @@
 
   /* ---------- résumé ---------- */
   function majResume() {
-    var f = val('formule') || 'plaques', tot = FRAIS[f] + TAXES;
+    var f = val('formule') || 'plaques', tot = FRAIS[f] + TAXES - remise();
     $('[data-sum]').innerHTML = '<li><span>' + NOMS[f] + '</span><b>' + eur(FRAIS[f]) + '</b></li>' +
       '<li><span>Taxes de l\'État (taxe fixe et acheminement)</span><b>13,76 €</b></li>' +
       (f !== 'ww' ? '<li><span>Livraison des plaques</span><b>incluse</b></li>' : '') +
@@ -353,6 +353,12 @@
   ['pointerup', 'pointercancel'].forEach(function (ev) { cv.addEventListener(ev, function () { trace = false; }); });
   $('[data-sign-clear]').addEventListener('click', function () { cx.clearRect(0, 0, cv.width, cv.height); signe = false; $('.sign').classList.remove('signed'); });
 
+  /* ---------- réduction de la pop-up (code enregistré par main.js) ---------- */
+  function remise() {
+    var PROMO = window.WWF_PROMO;
+    try { return PROMO && PROMO.actif && localStorage.getItem('wwf-promo') === PROMO.code ? PROMO.montant : 0; } catch (e) { return 0; }
+  }
+
   /* ---------- récapitulatif et paiement ---------- */
   function numero() {
     var n = sessionStorage.getItem('wwf-num');
@@ -368,15 +374,16 @@
     $$('[data-goto]').forEach(function (b) { b.addEventListener('click', function () { aller(+b.getAttribute('data-goto')); }); });
     $('[data-pay-total]').textContent = eur(tot);
     $('[data-pay-label]').textContent = 'Payer ' + eur(tot) + ' par carte';
+    var pr = $('[data-pay-promo]'); if (pr) { pr.hidden = !remise(); if (remise()) pr.textContent = 'Code ' + window.WWF_PROMO.code + ' : ' + window.WWF_PROMO.montant + ' € de réduction, déjà saisi sur la page de paiement.'; }
   }
   $('[data-pay]').addEventListener('click', function () {
     var b = this; b.disabled = true; b.classList.add('loading');
-    var tot = FRAIS[val('formule')] + TAXES, num = numero();
+    var tot = FRAIS[val('formule')] + TAXES - remise(), num = numero();
     function echec(m) { b.disabled = false; b.classList.remove('loading'); var e = $('.f-err'); e.textContent = m; e.hidden = false; }
     function partir() {
       if (DEMO) return false;
       var u = CFG.paiement_url[val('formule')] || CFG.paiement_url;
-      if (typeof u === 'string') { sauver(); location.href = u + (u.indexOf('?') < 0 ? '?' : '&') + 'client_reference_id=' + encodeURIComponent(num) + '&prefilled_email=' + encodeURIComponent(val('email')); return true; }
+      if (typeof u === 'string') { sauver(); location.href = u + (u.indexOf('?') < 0 ? '?' : '&') + 'client_reference_id=' + encodeURIComponent(num) + '&prefilled_email=' + encodeURIComponent(val('email')) + (remise() ? '&prefilled_promo_code=' + encodeURIComponent(window.WWF_PROMO.code) : ''); return true; }
     }
     if (CFG.depot_url) {
       var donnees = {};

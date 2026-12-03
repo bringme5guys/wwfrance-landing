@@ -182,3 +182,47 @@
     if (det.open) det.classList.add('ouvert');
   });
 })();
+
+/* ---------- pop-up de réduction : affichée une seule fois, après 3 min cumulées sur le site ---------- */
+(function () {
+  var P = window.WWF_PROMO;
+  if (!P || !P.actif || /^\/(demarrer|espace-dossiers)\//.test(location.pathname)) return;
+  var ls = { get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
+  if (ls.get('wwf-promo-vu') || ls.get('wwf-promo')) return;
+  var t = +ls.get('wwf-t') || 0;
+  var iv = setInterval(function () {
+    if (document.visibilityState !== 'visible') return;
+    t += 1; if (t % 5 === 0) ls.set('wwf-t', t);
+    if (t >= P.delai) { clearInterval(iv); ouvrir(); }
+  }, 1000);
+
+  function ouvrir() {
+    if (ls.get('wwf-promo-vu')) return;
+    ls.set('wwf-promo-vu', '1');
+    var d = document.createElement('dialog');
+    d.className = 'promo';
+    d.setAttribute('aria-labelledby', 'promo-t');
+    d.innerHTML =
+      '<button type="button" class="promo-x" aria-label="Fermer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>' +
+      '<div class="promo-plate" aria-hidden="true"><span>-' + P.montant + ' €</span></div>' +
+      '<h2 id="promo-t">' + P.montant + ' € offerts sur votre démarche</h2>' +
+      '<p>Vous préparez votre import ? Profitez de ' + P.montant + ' € de réduction sur votre dossier WW, valable une fois.</p>' +
+      '<div class="promo-code"><span>Votre code</span><b>' + P.code + '</b><button type="button" class="link" data-copier>Copier</button></div>' +
+      '<a class="btn pink big wide" href="/demarrer/" data-prendre>Profiter de la réduction</a>' +
+      '<button type="button" class="link promo-non">Non merci</button>' +
+      '<p class="promo-note">Le code est déjà appliqué si vous commencez votre demande maintenant.</p>';
+    document.body.appendChild(d);
+    var garder = function () { ls.set('wwf-promo', P.code); };
+    var fermer = function () { d.classList.add('sort'); setTimeout(function () { d.close(); d.remove(); }, 200); };
+    d.querySelector('.promo-x').onclick = fermer;
+    d.querySelector('.promo-non').onclick = fermer;
+    d.querySelector('[data-prendre]').addEventListener('click', garder);
+    d.querySelector('[data-copier]').onclick = function () {
+      garder(); var b = this;
+      (navigator.clipboard ? navigator.clipboard.writeText(P.code) : Promise.reject()).then(function () { b.textContent = 'Copié'; }, function () { b.textContent = P.code; });
+    };
+    d.addEventListener('click', function (e) { if (e.target === d) fermer(); });
+    d.addEventListener('cancel', function (e) { e.preventDefault(); fermer(); });
+    if (d.showModal) d.showModal(); else d.setAttribute('open', '');
+  }
+})();
