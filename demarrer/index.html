@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demander votre WW en ligne | WWFRANCE</title>
+<meta name="description" content="Demande de certificat WW en ligne : véhicule, titulaire, pièces justificatives, mandat signé et paiement sécurisé.">
+<meta name="robots" content="noindex,nofollow">
+<link rel="canonical" href="https://wwfrance.fr/demarrer/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Barlow+Condensed:wght@600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "WWFRANCE", "url": "https://wwfrance.fr"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://wwfrance.fr/"}, {"@type": "ListItem", "position": 2, "name": "Votre demande", "item": "https://wwfrance.fr/demarrer/"}]}</script>
+</head>
+<body>
+<div class="topbar">WWFRANCE est un service privé, habilité par la préfecture n° [N° HABILITATION] et agréé par la DGFiP. Non affilié à l'ANTS ni à l'administration.</div>
+<header class="site"><div class="wrap bar">
+<a class="logo" href="/" aria-label="WWFRANCE, accueil"><span class="ww">WW</span><span class="fr">FRANCE</span></a>
+<nav class="main" id="menu" aria-label="Navigation principale"><a href="/immatriculation-provisoire-ww/">Certificat WW</a><a href="/plaque-ww-rose/">Plaques roses</a><a href="/quitus-fiscal/">Quitus fiscal</a><a href="/carte-grise-vehicule-importe/">Carte grise import</a><a href="/guide/duree-validite-ww/">Durée du WW</a><a class="btn dark nav-cta" href="/demarrer/">Commencer mon WW</a></nav>
+<a class="btn dark head-cta" href="/demarrer/">Commencer mon WW</a>
+<button class="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Ouvrir le menu"><span></span><span></span></button>
+</div></header>
+<div class="wrap crumbs"><a href="/">Accueil</a> / Votre demande</div>
+<main>
+<div class="wrap funnel">
+<noscript><div class="note">Le parcours de demande a besoin de JavaScript. Vous pouvez aussi nous écrire sur WhatsApp.</div></noscript>
+<div class="f-head">
+<span class="kick">Votre demande</span>
+<h1>Demander votre WW en ligne</h1>
+<p class="lead">5 étapes, une dizaine de minutes. Votre brouillon est gardé sur cet appareil : vous pouvez vous arrêter et reprendre plus tard.</p>
+</div>
+
+<ol class="stepper" aria-label="Étapes de la demande">
+<li data-s="1"><b>1</b><span>Véhicule</span></li>
+<li data-s="2"><b>2</b><span>Titulaire</span></li>
+<li data-s="3"><b>3</b><span>Pièces</span></li>
+<li data-s="4"><b>4</b><span>Mandat</span></li>
+<li data-s="5"><b>5</b><span>Paiement</span></li>
+</ol>
+
+<div class="f-grid">
+<form id="funnel" class="f-main" novalidate>
+
+<section class="f-step" data-step="1" aria-labelledby="t1">
+<h2 id="t1">Votre véhicule</h2>
+<fieldset class="f-set"><legend>Votre formule</legend>
+<div class="choice-grid">
+<label class="choice"><input type="radio" name="formule" value="ww"><span class="c-body"><b>Certificat WW seul</b><small>Vous posez vos propres plaques roses</small><em>69 €</em></span></label>
+<label class="choice"><input type="radio" name="formule" value="plaques" checked><span class="c-body"><span class="c-badge">Recommandé</span><b>WW + plaques roses</b><small>Plaques homologuées livrées, kit de pose</small><em>99 €</em></span></label>
+<label class="choice"><input type="radio" name="formule" value="import"><span class="c-body"><b>Import complet</b><small>Jusqu'à la carte grise définitive</small><em>189 €</em></span></label>
+</div>
+</fieldset>
+<div class="f-row">
+<label class="fld">Pays d'achat du véhicule<select name="pays" required><option data-zone="ue" data-coc="coc">Allemagne</option><option data-zone="ue" data-coc="coc">Belgique</option><option data-zone="ue" data-coc="coc">Espagne</option><option data-zone="ue" data-coc="coc">Italie</option><option data-zone="ue" data-coc="coc">Luxembourg</option><option data-zone="ue" data-coc="coc">Pays-Bas</option><option data-zone="hors" data-coc="coc">Suisse</option><option data-zone="hors" data-coc="coc">Royaume-Uni</option><option data-zone="hors" data-coc="rti">Japon</option><option data-zone="hors" data-coc="rti">États-Unis</option><option data-zone="?" data-coc="coc">Autre pays</option></select></label>
+<label class="fld">Immatriculation étrangère actuelle<input name="immat_etr" autocomplete="off" placeholder="Ex. M AB 1234" required></label>
+</div>
+<div class="f-row">
+<label class="fld">Marque<input name="marque" placeholder="Ex. Volkswagen" required></label>
+<label class="fld">Modèle<input name="modele" placeholder="Ex. Golf 8" required></label>
+</div>
+<div class="f-row">
+<label class="fld">Numéro de série (VIN)<input name="vin" maxlength="17" autocomplete="off" spellcheck="false" placeholder="17 caractères, case E du certificat" required data-check="vin"><small class="hint">Lettres et chiffres, sans I, O ni Q.</small></label>
+<label class="fld">Date de 1<sup>re</sup> immatriculation<input type="date" name="date_1ere" required></label>
+</div>
+<div class="info" data-ct hidden>Le véhicule a plus de 4 ans : un contrôle technique de moins de 6 mois sera demandé pour la carte grise définitive. Il n'est pas exigé pour le WW.</div>
+</section>
+
+<section class="f-step" data-step="2" aria-labelledby="t2" hidden>
+<h2 id="t2">Le titulaire de la carte grise</h2>
+<fieldset class="f-set"><legend>Vous êtes</legend>
+<div class="seg"><label><input type="radio" name="type" value="particulier" checked><span>Un particulier</span></label><label><input type="radio" name="type" value="societe"><span>Une société</span></label></div>
+</fieldset>
+<div class="f-row" data-societe hidden>
+<label class="fld">Raison sociale<input name="raison" data-req-societe></label>
+<label class="fld">SIRET<input name="siret" inputmode="numeric" maxlength="17" data-req-societe data-check="siret"></label>
+</div>
+<div class="f-row three">
+<label class="fld">Civilité<select name="civilite"><option>Madame</option><option>Monsieur</option></select></label>
+<label class="fld">Prénom<input name="prenom" autocomplete="given-name" required></label>
+<label class="fld">Nom<input name="nom" autocomplete="family-name" required></label>
+</div>
+<div class="f-row">
+<label class="fld">Date de naissance<input type="date" name="naissance" autocomplete="bday" required></label>
+<label class="fld">Lieu de naissance<input name="lieu_naissance" required></label>
+</div>
+<div class="f-row">
+<label class="fld">E-mail<input type="email" name="email" autocomplete="email" required data-check="email"><small class="hint">Votre certificat WW sera envoyé à cette adresse.</small></label>
+<label class="fld">Téléphone mobile<input type="tel" name="tel" autocomplete="tel" required data-check="tel"></label>
+</div>
+<label class="fld">Adresse<input name="adresse" autocomplete="street-address" required></label>
+<div class="f-row">
+<label class="fld">Code postal<input name="cp" inputmode="numeric" maxlength="5" autocomplete="postal-code" required data-check="cp"></label>
+<label class="fld">Ville<input name="ville" autocomplete="address-level2" required></label>
+</div>
+<div data-livraison>
+<label class="check"><input type="checkbox" name="meme_adresse" checked><span>Livrer les plaques à cette adresse</span></label>
+<div data-autre-adresse hidden>
+<label class="fld">Adresse de livraison des plaques<input name="liv_adresse" data-req-liv></label>
+<div class="f-row"><label class="fld">Code postal<input name="liv_cp" inputmode="numeric" maxlength="5" data-req-liv></label><label class="fld">Ville<input name="liv_ville" data-req-liv></label></div>
+</div>
+</div>
+</section>
+
+<section class="f-step" data-step="3" aria-labelledby="t3" hidden>
+<h2 id="t3">Vos pièces justificatives</h2>
+<p class="muted">PDF, JPG ou PNG, 10 Mo maximum par fichier. Sur téléphone, vous pouvez photographier directement le document : posez-le à plat, bien éclairé, les 4 coins visibles.</p>
+<div class="docs-progress"><div><b data-docs-count>0</b> pièce(s) prête(s) sur <span data-docs-total>0</span></div><div class="bar"><i data-docs-bar></i></div></div>
+<div class="doc-list" data-docs></div>
+</section>
+
+<section class="f-step" data-step="4" aria-labelledby="t4" hidden>
+<h2 id="t4">Mandat et signature</h2>
+<div class="mandat">
+<p>Je soussigné(e) <b data-m-nom>…</b>, donne mandat à WWFRANCE, professionnel habilité par la préfecture et agréé par la DGFiP, pour effectuer en mon nom la demande de certificat provisoire d'immatriculation WW<span data-m-import hidden>, puis la demande de certificat d'immatriculation définitif</span> du véhicule <b data-m-veh>…</b>, numéro de série <b data-m-vin>…</b>, auprès du système d'immatriculation des véhicules.</p>
+<p>Je certifie l'exactitude des informations fournies et l'authenticité des pièces transmises.</p>
+</div>
+<div class="sign">
+<div class="sign-head"><b>Votre signature</b><button type="button" class="link" data-sign-clear>Effacer</button></div>
+<canvas data-sign aria-label="Zone de signature : signez avec la souris ou le doigt"></canvas>
+<small class="hint">Signez avec la souris, le pavé tactile ou le doigt.</small>
+</div>
+<label class="check"><input type="checkbox" name="ok_exact" required><span>Je certifie l'exactitude des informations et des pièces fournies.</span></label>
+<label class="check"><input type="checkbox" name="ok_cgv" required><span>J'accepte les <a href="#" target="_blank">conditions générales de vente</a> et la <a href="#" target="_blank">politique de confidentialité</a>.</span></label>
+<label class="check"><input type="checkbox" name="ok_exec" required><span>Je demande que le service commence avant la fin du délai de rétractation de 14 jours, et je reconnais perdre ce droit une fois le WW obtenu.</span></label>
+</section>
+
+<section class="f-step" data-step="5" aria-labelledby="t5" hidden>
+<h2 id="t5">Récapitulatif et paiement</h2>
+<div class="recap" data-recap></div>
+<div class="pay-box">
+<div class="pay-tot"><span>Total à payer</span><b data-pay-total>…</b></div>
+<button type="button" class="btn dark big wide" data-pay><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><span data-pay-label>Payer par carte</span></button>
+<p class="pay-note">Paiement sécurisé sur la page de notre prestataire de paiement. WWFRANCE ne voit ni ne conserve vos données bancaires.</p>
+<div class="info demo" data-demo hidden><b>Mode démonstration.</b> Les demandes en ligne ne sont pas encore ouvertes : aucun fichier n'est envoyé et aucun paiement n'est encaissé.</div>
+</div>
+</section>
+
+<div class="f-err" role="alert" hidden></div>
+<div class="f-nav">
+<button type="button" class="btn" data-prev hidden>Retour</button>
+<span class="f-saved" data-saved>Brouillon enregistré</span>
+<button type="button" class="btn dark" data-next>Continuer <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+</div>
+</form>
+
+<aside class="f-side">
+<div class="card sum">
+<h3>Votre commande</h3>
+<div class="sum-plate"><svg viewBox="0 0 536 132" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<defs><clipPath id="cp3"><rect x="4" y="4" width="520" height="112" rx="12"/></clipPath></defs>
+<rect x="12" y="16" width="520" height="112" rx="12" fill="#14171F"/>
+<g clip-path="url(#cp3)">
+<rect x="4" y="4" width="520" height="112" fill="#E2558A"/>
+<path d="M4 4 H524 V40 Q300 58 4 34 Z" fill="#fff" opacity=".16"/>
+<path d="M330 4 L372 4 L300 116 L258 116 Z" fill="#fff" opacity=".13"/><path d="M386 4 L400 4 L328 116 L314 116 Z" fill="#fff" opacity=".1"/>
+<rect x="4" y="4" width="50" height="112" fill="#3B5BDB"/>
+<g fill="#FFD43B" transform="translate(4 4)"><polygon points="25.00,25.40 25.62,27.15 27.47,27.20 26.00,28.32 26.53,30.10 25.00,29.05 23.47,30.10 24.00,28.32 22.53,27.20 24.38,27.15"/><polygon points="31.00,27.01 31.62,28.76 33.47,28.80 32.00,29.93 32.53,31.71 31.00,30.66 29.47,31.71 30.00,29.93 28.53,28.80 30.38,28.76"/><polygon points="35.39,31.40 36.01,33.15 37.87,33.20 36.39,34.32 36.92,36.10 35.39,35.05 33.86,36.10 34.39,34.32 32.92,33.20 34.78,33.15"/><polygon points="37.00,37.40 37.62,39.15 39.47,39.20 38.00,40.32 38.53,42.10 37.00,41.05 35.47,42.10 36.00,40.32 34.53,39.20 36.38,39.15"/><polygon points="35.39,43.40 36.01,45.15 37.87,45.20 36.39,46.32 36.92,48.10 35.39,47.05 33.86,48.10 34.39,46.32 32.92,45.20 34.78,45.15"/><polygon points="31.00,47.79 31.62,49.54 33.47,49.59 32.00,50.72 32.53,52.50 31.00,51.44 29.47,52.50 30.00,50.72 28.53,49.59 30.38,49.54"/><polygon points="25.00,49.40 25.62,51.15 27.47,51.20 26.00,52.32 26.53,54.10 25.00,53.05 23.47,54.10 24.00,52.32 22.53,51.20 24.38,51.15"/><polygon points="19.00,47.79 19.62,49.54 21.47,49.59 20.00,50.72 20.53,52.50 19.00,51.44 17.47,52.50 18.00,50.72 16.53,49.59 18.38,49.54"/><polygon points="14.61,43.40 15.22,45.15 17.08,45.20 15.61,46.32 16.14,48.10 14.61,47.05 13.08,48.10 13.61,46.32 12.13,45.20 13.99,45.15"/><polygon points="13.00,37.40 13.62,39.15 15.47,39.20 14.00,40.32 14.53,42.10 13.00,41.05 11.47,42.10 12.00,40.32 10.53,39.20 12.38,39.15"/><polygon points="14.61,31.40 15.22,33.15 17.08,33.20 15.61,34.32 16.14,36.10 14.61,35.05 13.08,36.10 13.61,34.32 12.13,33.20 13.99,33.15"/><polygon points="19.00,27.01 19.62,28.76 21.47,28.80 20.00,29.93 20.53,31.71 19.00,30.66 17.47,31.71 18.00,29.93 16.53,28.80 18.38,28.76"/></g>
+<text x="29" y="98" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="26" fill="#fff">F</text>
+<path d="M54 4 V116" stroke="#14171F" stroke-width="3"/>
+<rect x="11" y="11" width="506" height="98" rx="7" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="2"/>
+<text x="266" y="100" text-anchor="middle" textLength="396" lengthAdjust="spacingAndGlyphs" font-family="'Barlow Condensed','Arial Narrow',Arial,sans-serif" font-weight="600" font-size="104" fill="#14171F">WW-482-KD</text>
+<text x="496" y="0" text-anchor="middle" font-family="'Barlow Condensed','Arial Narrow',Arial,sans-serif" font-weight="600" font-size="30" fill="#14171F"><tspan x="496" y="50">04</tspan><tspan x="496" y="92">27</tspan></text>
+</g>
+<rect x="4" y="4" width="520" height="112" rx="12" fill="none" stroke="#14171F" stroke-width="5"/>
+</svg></div>
+<ul class="sum-lines" data-sum></ul>
+<div class="sum-tot"><span>Total</span><b data-sum-total>…</b></div>
+<p class="sum-note" data-sum-note hidden>La taxe régionale et les éventuels malus seront réglés à la carte grise définitive, après calcul avec vous.</p>
+</div>
+<ul class="reassure">
+<li><i><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i>Pièces vérifiées par un conseiller avant envoi</li>
+<li><i><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i>Prix fixe, taxes détaillées au centime</li>
+<li><i><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i>Un conseiller suit votre dossier jusqu'au certificat</li>
+</ul>
+<a class="btn wa wide" href="https://wa.me/33668690483?text=Bonjour%2C%20j%27ai%20une%20question%20sur%20ma%20demande%20de%20WW." target="_blank" rel="noopener"><svg viewBox="0 0 32 32" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M16 3C9 3 3.3 8.6 3.3 15.6c0 2.4.7 4.7 1.9 6.7L3 29l6.9-2.1c1.9 1 4 1.6 6.1 1.6 7 0 12.7-5.7 12.7-12.6S23 3 16 3zm0 23.1c-1.9 0-3.8-.5-5.4-1.5l-.4-.2-4.1 1.2 1.3-4-.3-.4c-1.1-1.7-1.7-3.6-1.7-5.6C5.4 9.8 10.1 5.1 16 5.1s10.6 4.7 10.6 10.5S21.9 26.1 16 26.1zm5.8-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.4.3-.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.7 5 .8.3 1.4.5 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.3.2-1.5-.1-.2-.3-.3-.7-.5z"/></svg>Une question ? WhatsApp</a>
+</aside>
+</div>
+
+<section class="f-done" hidden aria-live="polite">
+<div class="done-ic"><svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+<span class="kick">Demande enregistrée</span>
+<h2>Merci <span data-done-prenom></span>, votre dossier est entre de bonnes mains.</h2>
+<p class="lead">Dossier n° <b data-done-num>…</b>. Un récapitulatif part à <b data-done-email>…</b>.</p>
+<div class="info demo" data-demo hidden><b>Mode démonstration.</b> Aucun paiement n'a été encaissé et aucun fichier n'a été envoyé.</div>
+<ol class="timeline">
+<li class="on"><b>Maintenant</b><span>Un conseiller vérifie vos pièces. S'il manque quelque chose, on vous écrit.</span></li>
+<li><b>Dès validation</b><span>Demande du WW dans le système d'immatriculation, certificat envoyé par e-mail.</span></li>
+<li data-done-plaques><b>Ensuite</b><span>Fabrication et livraison de vos plaques roses.</span></li>
+<li><b>Dans les 4 mois</b><span>Carte grise définitive : on vous rappelle les étapes avant l'échéance.</span></li>
+</ol>
+<a class="btn" href="/">Retour à l'accueil</a>
+</section>
+</div>
+
+</main>
+<footer class="site"><div class="wrap grid">
+<div class="col"><b>WWFRANCE</b><span>[RAISON SOCIALE], [ADRESSE].</span><span>Habilitation préfectorale n° [N° HABILITATION] · agrément DGFiP n° [N° AGRÉMENT DGFIP].</span></div>
+<div class="col"><b>Nous contacter</b><a class="wa-inline" href="https://wa.me/33668690483?text=Bonjour%2C%20j%27ai%20une%20question%20sur%20mon%20WW." target="_blank" rel="noopener"><svg viewBox="0 0 32 32" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M16 3C9 3 3.3 8.6 3.3 15.6c0 2.4.7 4.7 1.9 6.7L3 29l6.9-2.1c1.9 1 4 1.6 6.1 1.6 7 0 12.7-5.7 12.7-12.6S23 3 16 3zm0 23.1c-1.9 0-3.8-.5-5.4-1.5l-.4-.2-4.1 1.2 1.3-4-.3-.4c-1.1-1.7-1.7-3.6-1.7-5.6C5.4 9.8 10.1 5.1 16 5.1s10.6 4.7 10.6 10.5S21.9 26.1 16 26.1zm5.8-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.4.3-.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.7 5 .8.3 1.4.5 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.3.2-1.5-.1-.2-.3-.3-.7-.5z"/></svg>Écrire sur WhatsApp</a><span>Un conseiller vous répond directement.</span></div>
+<div class="col"><b>Démarches</b><a href="/immatriculation-provisoire-ww/">Certificat WW</a><a href="/plaque-ww-rose/">Plaques roses</a><a href="/quitus-fiscal/">Quitus fiscal</a><a href="/carte-grise-vehicule-importe/">Carte grise import</a><a href="/guide/duree-validite-ww/">Durée du WW</a></div>
+<div class="col"><b>Site privé</b><span>WWFRANCE n'est pas un site de l'administration. Toutes ces démarches peuvent être faites gratuitement, hors taxes, sur le <a href="https://immatriculation.ants.gouv.fr/" rel="noopener">site officiel de l'ANTS</a>.</span></div>
+</div></footer>
+<a class="wa-float" href="https://wa.me/33668690483?text=Bonjour%2C%20j%27ai%20une%20question%20sur%20mon%20WW." target="_blank" rel="noopener" aria-label="Nous écrire sur WhatsApp"><svg viewBox="0 0 32 32" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M16 3C9 3 3.3 8.6 3.3 15.6c0 2.4.7 4.7 1.9 6.7L3 29l6.9-2.1c1.9 1 4 1.6 6.1 1.6 7 0 12.7-5.7 12.7-12.6S23 3 16 3zm0 23.1c-1.9 0-3.8-.5-5.4-1.5l-.4-.2-4.1 1.2 1.3-4-.3-.4c-1.1-1.7-1.7-3.6-1.7-5.6C5.4 9.8 10.1 5.1 16 5.1s10.6 4.7 10.6 10.5S21.9 26.1 16 26.1zm5.8-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.4.3-.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.7 5 .8.3 1.4.5 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.3.2-1.5-.1-.2-.3-.3-.7-.5z"/></svg><span>Une question ? <b>WhatsApp</b></span></a>
+
+<script src="/main.js" defer></script><script>window.WWF_CONFIG={"depot_url": "https://uolhtgfresizbywqqfun.supabase.co/functions/v1/depot", "paiement_url": {"ww": "https://buy.stripe.com/00w14n6E7f6Rfyo9dN9fW00", "plaques": "https://buy.stripe.com/aFa5kD0fJ0bX3PG2Pp9fW01", "import": "https://buy.stripe.com/00w3cv1jN9Mxbi8ahR9fW02"}, "paiement_mode": "live"}</script><script src="/demarrer.js" defer></script>
+</body>
+</html>

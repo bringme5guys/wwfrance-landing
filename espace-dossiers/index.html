@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Dossiers | WWFRANCE</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/admin.css">
+</head>
+<body class="adm">
+<header class="adm-head"><div class="wrap adm-bar"><b class="adm-logo">WWFRANCE <span>Dossiers</span></b><button type="button" class="link" data-sortir hidden>Se déconnecter</button></div></header>
+
+<main class="wrap">
+<form class="card adm-login" data-login>
+<h1>Espace dossiers</h1>
+<p class="muted">Accès réservé. Le mot de passe est rangé dans le trousseau du Mac (élément « wwfrance-admin »).</p>
+<label class="fld">Mot de passe<input type="password" name="mdp" autocomplete="current-password" required></label>
+<button class="btn dark wide" type="submit">Entrer</button>
+<p class="adm-err" data-login-err hidden></p>
+</form>
+
+<section class="adm-app" data-app hidden>
+<div class="adm-tools">
+<div class="adm-filtres" role="group" aria-label="Filtrer par statut">
+<button type="button" data-f="" class="on">Tous</button>
+<button type="button" data-f="a_traiter">À traiter</button>
+<button type="button" data-f="a_payer">Non payés</button>
+<button type="button" data-f="brouillon">Brouillons</button>
+<button type="button" data-f="termine">Terminés</button>
+</div>
+<input type="search" data-q placeholder="Rechercher : n°, nom, e-mail">
+<button type="button" class="btn" data-rafraichir>Actualiser</button>
+</div>
+<div class="adm-grid">
+<div class="adm-liste" data-liste></div>
+<div class="adm-detail" data-detail><p class="muted">Choisissez un dossier.</p></div>
+</div>
+</section>
+</main>
+<script>window.WWF_ADMIN = "https://uolhtgfresizbywqqfun.supabase.co/functions/v1/admin";</script>
+<script src="/admin.js" defer></script>
+</body>
+</html>
